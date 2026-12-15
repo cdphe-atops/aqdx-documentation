@@ -1,4 +1,4 @@
-"Qualifier Code","Qualifier Description","Qualifier Type","Qaulifier Type Code","Still Active","Legacy Code"
+"Qualifier Code","Qualifier Description","Qualifier Type","Qualifier Type Code","Still Active","Legacy Code"
 "RA","African Dust.","Request Exclusion","REQEXC","YES",
 "RB","Asian Dust.","Request Exclusion","REQEXC","YES",
 "RC","Chemical Spills & Industrial Accidents.","Request Exclusion","REQEXC","YES",
