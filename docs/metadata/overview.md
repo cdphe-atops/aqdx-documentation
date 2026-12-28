@@ -33,8 +33,8 @@ These root-level fields define the entire submission package and ensure the meta
 | Field                     | Type   | Description                                                                                                     |
 | :------------------------ | :----- | :-------------------------------------------------------------------------------------------------------------- |
 | **dataset_id**            | String | **Required.** Unique identifier for the dataset. Must exactly match the `dataset_id` in your tabular data file. |
-| **aqdx_metadata_version** | String | **Required.** Version of the metadata schema used (e.g., "3.0").                                                |
-| **aqdx_data_version**     | String | **Required.** Version of the attached tabular data format (e.g., "3.0").                                        |
+| **aqdx_metadata_version** | String | **Required.** Version of the metadata schema used (e.g., "3.1").                                                |
+| **aqdx_data_version**     | String | **Required.** Version of the attached tabular data format (e.g., "3.1").                                        |
 
 ## 2. Overview & Data Steward
 

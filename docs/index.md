@@ -4,7 +4,7 @@ description: Discover the Air Quality Data Exchange (AQDx) standard. A universal
 
 # Air Quality Data Exchange (AQDx) Standard Format Guidance
 
-Version 3.0 - February 2026
+Version 3.0 - [MONTH YEAR]
 
 [Download the Full Specification (PDF)](pdf/document.pdf)
 

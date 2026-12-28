@@ -46,7 +46,7 @@ markdown_extensions:
 plugins:
   - search
   - with-pdf:
-      cover_subtitle: "Version 3.0 - January 2025"
+      cover_subtitle: "Version 3.1 - MONTH YEAR"
 
 site_author: Colorado Department of Public Health and Environment (CDPHE)
 copyright: " "
