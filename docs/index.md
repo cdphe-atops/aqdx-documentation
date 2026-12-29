@@ -39,8 +39,8 @@ AQDx splits information into two distinct files to handle different types of inf
    - **AQDx datasheet:** Measurements formatted as a static table (e.g., CSV, Parquet).
    - **AQDx datastream:** Measurements formatted as a continuous flow (e.g., JSON).
 
-2. **AQDx metadata (The Context)**
-   The experiment-level details that accompany the data. This is a structured YAML document (typically generated from a 3-tab spreadsheet) that captures the "who, where, and how" such as project ownership, site configurations, and instrument QA/QC procedures.
+2. **Monitoring Metadata — AQDx Metadata File _(In Development for v3.2)_**
+   The field, siting, hardware, and QA context that accompanies AQDx data. This structured YAML file (and its companion **AQDx Metadata Intake Workbook**) is currently a working concept in active development for **v3.2** and **is not expected or required with data submissions at this time**. Continue populating `dataset_id` in AQDx data files to prepare for future linkage.
 
 ### What AQDx Specifies
 

@@ -39,7 +39,7 @@
 *[MAC]: Media Access Control — a unique hardware identifier assigned to a device's network interface
 *[MDL]: Method Detection Limit — the minimum concentration of a substance that can be measured and reported with 99% confidence above zero
 *[MMBTU]: Million British Thermal Units — a unit of thermal energy commonly used in continuous emissions monitoring
-*[Monitoring Metadata]: Human- and science-oriented context describing how observations were produced, including stewardship, siting, hardware, calibration, and QA procedures
+*[Monitoring Metadata]: Human- and science-oriented context describing how AQDx data were produced, including stewardship, siting, hardware, calibration, and QA procedures
 *[MS]: Mass Spectrometry — an analytical detection technique that identifies chemical species by their mass-to-charge ratio
 *[MSL]: Mean Sea Level — orthometric elevation reference datum used for AQDx elevation values
 *[MST]: Mountain Standard Time — UTC-07:00 time zone offset

@@ -8,7 +8,7 @@ This page defines the standard vocabulary for the AQDx format. Regardless of whe
 
 <!-- prettier-ignore-start -->
 !!! tip "Validate Your Files & Download Machine Schemas"
-    Check your observation files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }**, or visit **[Validation, Regex & Schemas](validation.md)** for field-by-field regular expressions, the high-performance Polars CLI, and downloadable SQL DDL.
+    Check your AQDx data files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }**, or visit **[Validation, Regex & Schemas](validation.md)** for field-by-field regular expressions, the high-performance Polars CLI, and downloadable SQL DDL.
 <!-- prettier-ignore-end -->
 
 ## 1. Time & Measurement

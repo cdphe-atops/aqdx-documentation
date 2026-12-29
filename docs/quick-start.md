@@ -1,19 +1,19 @@
 ---
-description: Learn how to format your air quality data using the AQDx standard. Includes requirements for tabular data, JSON, and metadata files.
+description: Learn how to format your air quality data using the AQDx standard. Includes requirements for tabular data, JSON, and Monitoring Metadata files.
 ---
 
 # Quick Start Guide
 
-Ready to format your data? A valid AQDx data package consists of exactly **two** files that work together. This guide provides the minimum requirements to get started.
+Ready to format your data? This guide provides the minimum requirements to prepare and validate an AQDx dataset.
 
 ## The Two Components
 
-A complete AQDx submission consists of two files:
+A complete AQDx data package is designed around two linked files:
 
-1. **The Data File** (CSV, Parquet, or JSON) containing the actual measurements.
-2. **The Metadata File** (YAML) containing context about who you are, where the site is, and how the data was collected.
+1. **The AQDx data File** (CSV, Parquet, or JSON) containing the actual measurements.
+2. **The AQDx Metadata File** (YAML — _in development for v3.2, not yet required_) containing Monitoring Metadata about who you are, where the site is, and how the data was collected.
 
-> These two files are linked together by a unique **`dataset_id`**. You must generate this ID and place it in _every row_ of your data file and at the _top_ of your metadata file.
+> These two files are linked together by a unique **`dataset_id`**. Even though the Monitoring Metadata file is not yet required, continue generating a `dataset_id` and placing it in _every row_ of your data file to prepare for future linkage.
 
 ---
 
@@ -44,9 +44,16 @@ Values must match the defined [Data Types](../standard-format/data-types):
 
 ---
 
-## Step 2: Create the Metadata File
+## Step 2: Create the Metadata File _(Optional — In Development for v3.2)_
 
-The metadata provides the context that makes your numbers meaningful.
+<!-- prettier-ignore-start -->
+!!! warning "Working Concept — In Development for v3.2"
+    The YAML **AQDx Metadata File** (`AQDx_metadata_form_v3.yaml`) and companion **AQDx Metadata Intake Workbook** (`.xlsx`) are currently in active development for **v3.2** and **are not expected or required with data submissions at this time**.
+
+    Continue populating `dataset_id` on every row of your data file to prepare for linkage once the v3.2 Monitoring Metadata specification is finalized.
+<!-- prettier-ignore-end -->
+
+Monitoring Metadata provides the context that makes your numbers meaningful.
 
 1. **Download the Template:** [AQDx_metadata_form_v3.yaml](assets/AQDx_metadata_form_v3.yaml).
 2. **Edit in Text Editor:** Open the file in a text editor (e.g., VS Code, Notepad++, or standard Notepad).

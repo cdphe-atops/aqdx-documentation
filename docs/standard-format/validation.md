@@ -1,10 +1,10 @@
 ---
-description: Validate AQDx v3 observation datasets using the interactive Streamlit web validator, high-performance Polars Python CLI, field-by-field regular expressions, and downloadable SQL DDL, JSON Schema, and Apache Avro definitions.
+description: Validate AQDx v3 datasets using the interactive Streamlit web validator, high-performance Polars Python CLI, field-by-field regular expressions, and downloadable SQL DDL, JSON Schema, and Apache Avro definitions.
 ---
 
 # Validation, Regex & Machine Schemas
 
-Before sharing or ingesting AQDx Observation Data, validate your files against the v3 specification. AQDx provides browser-based validation for quick pre-submission checks, a Polars-backed CLI for large-scale pipelines, a field-by-field regular expression reference, and downloadable machine-readable schemas for database and streaming infrastructure.
+Before sharing or ingesting AQDx data, validate your files against the v3 specification. AQDx provides browser-based validation for quick pre-submission checks, a Polars-backed CLI for large-scale pipelines, a field-by-field regular expression reference, and downloadable machine-readable schemas for database and streaming infrastructure.
 
 ---
 

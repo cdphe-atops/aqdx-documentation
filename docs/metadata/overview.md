@@ -1,5 +1,12 @@
 # AQDx v3 Metadata Reference Guide
 
+<!-- prettier-ignore-start -->
+!!! warning "Working Concept — In Development for v3.2"
+    The YAML **AQDx Metadata File** (`AQDx_metadata_form_v3.yaml`) and its companion **AQDx Metadata Intake Workbook** (`.xlsx`) are currently working concepts in active development (targeted for **v3.2**) and **are not expected or required with data submissions at this time**.
+
+    Continue populating `dataset_id` on every row of your AQDx data files so your datasets are ready to link once the v3.2 Monitoring Metadata specification is finalized.
+<!-- prettier-ignore-end -->
+
 > **Download:** [AQDx_metadata_form_v3.yaml](../assets/AQDx_metadata_form_v3.yaml) (Template)
 > note: right click "Save Link As..." to download the yaml file.
 

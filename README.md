@@ -20,7 +20,7 @@ The full technical specification and user guides are hosted on GitHub Pages:<br>
 AQDx aims to solve the "data silo" problem in air quality monitoring by providing:
 
 1. **Standardized Parameter Naming:** Consistent codes for pollutants (e.g., `44201` for Ozone).
-2. **Metadata Included:** Communicate experiment level info to describe datasets in the metadata form.
+2. **Monitoring Metadata _(In Development for v3.2)_:** Communicate project, siting, hardware, and QA context in the companion YAML **AQDx Metadata File** (currently a working concept and not yet required with data submissions).
 3. **Data Quality Indicators:** Clear flags for QC status, processing levels, and data validity.
 4. **Flexible Formats:** Support for both bulk uploads (CSV) and real-time streams (JSON).
 5. **Unified Time Reporting:** Strict ISO 8601 formatting to eliminate timezone confusion.
