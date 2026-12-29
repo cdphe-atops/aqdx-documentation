@@ -10,8 +10,7 @@ nav:
   - Data Field Definitions:
       - Field Dictionary: standard-format/field-dictionary.md
       - Data Types & Conventions: standard-format/data-types.md
-      # Uncomment in Phase 2 once docs/standard-format/validation.md is created:
-      # - Validation, Regex & Schemas: standard-format/validation.md
+      - Validation, Regex & Schemas: standard-format/validation.md
   - Data File Formats:
       - Tabular Files (CSV/Excel): standard-format/tabular-format.md
       - JSON & Streaming: standard-format/json-format.md
@@ -32,6 +31,7 @@ theme:
   name: material
   features:
     - content.tooltips
+    - content.code.copy
 
 extra_css:
   - https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css
