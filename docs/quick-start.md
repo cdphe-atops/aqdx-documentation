@@ -55,3 +55,12 @@ The metadata provides the context that makes your numbers meaningful.
    - **Site Info:** Location name and coordinates.
    - **Instrument Info:** Details on the hardware (nested under the Site).
 4. **Save:** Save as a `.yaml` file alongside your data.
+
+---
+
+## Step 3: Validate Your Data
+
+Before submitting or loading your file into a database, verify that every column, data type, lookup code, and cross-field rule passes validation:
+
+- **No-Code Browser Check:** Upload your file to the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }** for instant row-level diagnostics and guided troubleshooting.
+- **Automated Pipelines & Schemas:** For large datasets (`.csv`, `.csv.gz`, `.parquet`), custom regex checks, or downloadable SQL DDL, JSON Schema, and Avro definitions, see **[Validation, Regex & Schemas](standard-format/validation.md)**.

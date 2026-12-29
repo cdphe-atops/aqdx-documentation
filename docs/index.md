@@ -55,12 +55,13 @@ AQDx splits information into two distinct files to handle different types of inf
 - **Storage Technology:** You can store AQDx data in SQL, NoSQL, data lakes, or simple spreadsheets. The schema is technology-agnostic.
 - **File Size:** Whether you have ten rows of data or ten billion, the rules for naming your columns remain the same.
 
-## Implementations
+## Implementations & Validation
 
 While the core AQDx schema is format-agnostic, we provide strict specifications for how to apply it to common file formats used in the real world:
 
 - **Tabular (CSV, Excel, Parquet):** For historical data, bulk uploads, and archives.
 - **JSON:** For real-time streaming, APIs, and web applications.
+- **Validation & Machine Schemas:** Check files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/)**, or see **[Validation, Regex & Schemas](standard-format/validation.md)** for the Polars CLI, field-by-field regex reference, and downloadable SQL DDL.
 
 ---
 

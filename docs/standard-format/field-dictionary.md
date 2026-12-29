@@ -6,6 +6,11 @@ description: The official AQDx Field Dictionary. Find exact definitions, data ty
 
 This page defines the standard vocabulary for the AQDx format. Regardless of whether you are using a tabular file (CSV/Excel) or a JSON stream, these field names and data types serve as the single source of truth.
 
+<!-- prettier-ignore-start -->
+!!! tip "Validate Your Files & Download Machine Schemas"
+    Check your observation files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }**, or visit **[Validation, Regex & Schemas](validation.md)** for field-by-field regular expressions, the high-performance Polars CLI, and downloadable SQL DDL.
+<!-- prettier-ignore-end -->
+
 ## 1. Time & Measurement
 
 These fields define _what_ was measured, _when_ it was measured, and _how much_ was found.
