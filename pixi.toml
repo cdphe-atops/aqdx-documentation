@@ -1,9 +1,8 @@
 [workspace]
 authors = ["Erik Joplin <erik.joplin@state.co.us>"]
 channels = ["conda-forge"]
-name = "AQDx_Documentation"
+name = "aqdx-documentation"
 platforms = ["linux-64", "win-64"]
-version = "0.1.0"
 
 [tasks]
 serve = { cmd = "zensical serve", description = "Start local live-reloading docs server" }
