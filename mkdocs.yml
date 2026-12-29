@@ -1,6 +1,6 @@
-site_name: AQDx Standard Format Guidance
+site_name: AQDx Data Standard Guidance
 site_url: https://cdphe-atops.github.io/aqdx-documentation/
-site_description: The standard data format for harmonizing and exchanging air quality and weather data.
+site_description: The standard data specification for harmonizing and exchanging air quality and weather data.
 repo_url: https://github.com/cdphe-atops/aqdx-documentation
 repo_name: cdphe-atops/aqdx-documentation
 
@@ -10,6 +10,8 @@ nav:
   - Data Field Definitions:
       - Field Dictionary: standard-format/field-dictionary.md
       - Data Types & Conventions: standard-format/data-types.md
+      # Uncomment in Phase 2 once docs/standard-format/validation.md is created:
+      # - Validation, Regex & Schemas: standard-format/validation.md
   - Data File Formats:
       - Tabular Files (CSV/Excel): standard-format/tabular-format.md
       - JSON & Streaming: standard-format/json-format.md
@@ -28,25 +30,32 @@ nav:
 
 theme:
   name: material
+  features:
+    - content.tooltips
 
 extra_css:
   - https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css
-  - https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css  # <--- NEW CSS
+  - https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css
 
 extra_javascript:
   - https://code.jquery.com/jquery-3.7.0.min.js
   - https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js
-  - https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js    # <--- NEW JS
+  - https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js
   - https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js
 
 markdown_extensions:
+  - abbr
+  - attr_list
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
   - mdx_truly_sane_lists:
       nested_indent: 2
 
 plugins:
   - search
-  - with-pdf:
-      cover_subtitle: "Version 3.1 - MONTH YEAR"
 
 site_author: Colorado Department of Public Health and Environment (CDPHE)
-copyright: " "
