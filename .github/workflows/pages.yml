@@ -18,33 +18,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          python-version: "3.10"
+          cache: true
 
-      - name: Install system dependencies (WeasyPrint)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0 libffi-dev
+      - name: Build site with Zensical
+        run: pixi run build
 
-      - name: Install Python dependencies
-        run: pip install -r docs/requirements.txt
-
-      # IMPORTANT: allow deployment even if mkdocs-with-pdf complains about broken links
-      - name: Build site (HTML + PDF)
-        continue-on-error: true
-        run: mkdocs build
-
-      # But still fail if the build didn't produce output at all:
       - name: Verify build output exists
         run: |
           test -d site
-          test -f site/pdf/document.pdf
+          test -f site/index.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -56,4 +44,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
