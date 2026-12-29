@@ -6,9 +6,7 @@ description: Discover the Air Quality Data Exchange (AQDx) standard. A universal
 
 Version 3.0 - [MONTH YEAR]
 
-[Download the Full Specification (PDF)](pdf/document.pdf)
-
-![Figure 1. Data exchange using AQDx between different organizations and agencies.](images/newAQDxdiagram.png)
+![Figure 1. Data exchange using AQDx between different organizations and agencies.](images/fig1_DataExchange.png)
 
 _Figure 1. Data exchange using AQDx between different organizations and agencies._
 
