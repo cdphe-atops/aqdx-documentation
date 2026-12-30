@@ -1,53 +1,83 @@
-# Glossary & Acronyms
+# Glossary & Key Concepts
 
-This glossary defines common terms and acronyms used throughout the AQDx standard, particularly those derived from US EPA regulatory programs.
+This glossary provides in-depth definitions for core concepts and controlled vocabulary used throughout the **Air Quality Data Exchange (AQDx)** standard.
 
-## Acronyms
+> **Looking for an acronym?** Common regulatory, geospatial, and technical acronyms (such as AQS, FRM, FEM, QAPP, SLAMS, NATTS, UTC, and NDJSON) display inline definitions when you hover over them anywhere in this documentation.
 
-| Acronym     | Definition                                                  | Context                                                                                                                                |
-| :---------- | :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| **AQDx**    | **Air Quality Data Exchange**                               | The standard data format defined in this documentation.                                                                                |
-| **AQCSV**   | **Air Quality Comma Separated Values**                      | The precursor format to AQDx, originally developed for the EPA's AirNow program.                                                       |
-| **AQS**     | **Air Quality System**                                      | The EPA's repository of ambient air quality data. AQDx uses AQS codes for parameters and methods.                                      |
-| **ARM**     | **Approved Regional Method**                                | A method for measuring PM2.5 that has been approved for use within a specific geographic area.                                         |
-| **CASTNET** | **Clean Air Status and Trends Network**                     | A long-term monitoring network designed to assess trends in air quality and deposition.                                                |
-| **COATTS**  | **Colorado Air Toxics Trends Station**                      | Colorado specific implementation of NATTS sites specified by HB22-1244                                                                 |
-| **CSN**     | **Chemical Speciation Network**                             | A network that monitors the chemical composition of PM2.5.                                                                             |
-| **EPA**     | **Environmental Protection Agency**                         | The US federal agency responsible for protecting human health and the environment.                                                     |
-| **FEM**     | **Federal Equivalent Method**                               | A monitoring method designated by the EPA as equivalent to a Federal Reference Method (FRM) for regulatory compliance.                 |
-| **FRM**     | **Federal Reference Method**                                | The "gold standard" method for measuring a pollutant, as defined in the Code of Federal Regulations (CFR).                             |
-| **IMPROVE** | **Interagency Monitoring of Protected Visual Environments** | A monitoring network established to protect visibility in Class I areas (national parks and wilderness areas).                         |
-| **LC**      | **Local Conditions**                                        | Used in parameter codes to denote local condition rather than (e.g. parameter_code `105`)                                              |
-| **NAAQS**   | **National Ambient Air Quality Standards**                  | Limits on atmospheric concentration of six common pollutants ($O_3$, PM, CO, $SO_2$, $NO_2$, Pb) set by the EPA.                       |
-| **NATTS**   | **National Air Toxics Trends Stations**                     | A network designed to provide long-term monitoring data for certain air toxics.                                                        |
-| **NCore**   | **National Core Network**                                   | A multi-pollutant network that integrates several advanced measurement systems.                                                        |
-| **PAMS**    | **Photochemical Assessment Monitoring Stations**            | Stations that monitor ozone precursors (volatile organic compounds, oxides of nitrogen) in serious ozone nonattainment areas.          |
-| **QAPP**    | **Quality Assurance Project Plan**                          | A formal document describing in detail the necessary quality assurance, quality control, and other technical activities for a project. |
-| **QC**      | **Quality Control**                                         | Operational techniques and activities used to fulfill requirements for quality (e.g., sticking checks, zero checks).                   |
-| **SLAMS**   | **State or Local Air Monitoring Stations**                  | The primary network of monitoring stations used by state and local agencies for NAAQS compliance.                                      |
-| **SPM**     | **Special Purpose Monitor**                                 | A monitor used for special studies or short-term objectives, often not strictly for regulatory compliance.                             |
-| **STN**     | **Speciation Trends Network**                               | A component of the Chemical Speciation Network (CSN).                                                                                  |
-| **UTC**     | **Coordinated Universal Time**                              | The primary time standard by which the world regulates clocks and time. AQDx requires time zone offsets relative to UTC.               |
-| **WGS84**   | **World Geodetic System 1984**                              | The standard coordinate system for Earth, used by GPS. AQDx requires latitude/longitude in WGS84.                                      |
+---
 
-## Terminology
+## Core Architecture & Data Components
+
+### AQDx Data
+
+The row-level measurement records formatted according to the 20 fields in the [Field Dictionary](../standard-format/field-dictionary.md). Each record captures a single measurement of one parameter at one point in time, paired with its location, device identifiers, and quality control flags.
+
+- **AQDx Tabular Data:** Static, row-and-column files (`.csv`, `.csv.gz`, `.xlsx`, `.parquet`) used for historical datasets, batch uploads, and archival storage.
+- **AQDx Streaming Data:** Real-time JSON feeds (NDJSON / JSON Lines) and batch JSON arrays used for APIs and live telemetry.
+
+### Monitoring Metadata
+
+Human- and science-oriented context that does not neatly fit into row-level tabular data—including data stewardship, site characteristics, hardware configuration, calibration and correction procedures, QAPPs, installation photos, and analytical caveats.
+
+In AQDx, Monitoring Metadata is designed to live in a companion YAML **AQDx Metadata File** (linked to AQDx Data via `dataset_id`). This specification is currently in active development for **v3.2** and is not yet required with data submissions.
+
+### Air Toxics Monitoring Database (ATMD)
+
+CDPHE's database for storing, managing, and serving air toxics monitoring data. AQDx is a **data standard**, not a database: CDPHE uses AQDx to harmonize and validate incoming datasets _before_ loading them into ATMD, while any other organization can adopt AQDx with its own database, data lake, or analysis workflow.
+
+---
+
+## Roles & Organizations
 
 ### Data Steward
 
-The organization or individual responsible for the oversight, collection, processing, and distribution of the dataset. The Data Steward is the primary contact for any questions regarding the data.
+The organization or individual responsible for the oversight, collection, processing, quality control, and distribution of a dataset. The Data Steward is identified on every row via `data_steward_name` and serves as the primary point of contact for questions regarding the data.
 
-### Method Code
+---
 
-A 3-digit integer from the AQS library that identifies the specific technology or analysis method used (e.g., `170` for a specific BAM-1020 setup). For low-cost sensors without a regulatory designation, this is often left blank or set to a generic code.
+## Hardware, Instruments & Regulatory Concepts
 
-### Parameter Code
+### Device / Instrument
 
-A 5-digit integer from the AQS library that identifies the pollutant or variable being measured (e.g., `44201` for Ozone, `88101` for PM2.5).
+A physical hardware unit deployed in the field or used in a laboratory to collect air quality or meteorological measurements (identified within a dataset by `device_id`). In AQDx, **device** and **instrument** refer strictly to physical hardware, whereas **sensor** is reserved for the physical sensing or transducer element inside a device (such as an electrochemical cell, optical particle counter, or thermistor) rather than a quality tier.
+
+### Monitor (Regulatory)
+
+In U.S. EPA AQS terminology, a logical measurement stream representing a specific parameter measured at a specific monitoring site (tracked via `reg_monitor_type` in Monitoring Metadata). A single physical **instrument** may generate data for multiple regulatory **monitors** if it measures multiple parameters, or multiple physical instruments may sequentially serve the same logical monitor over time as hardware is swapped for maintenance.
+
+### Indicative Monitor (Non-Regulatory)
+
+The operational tier designated by `instrument_classification = 3` _(formerly labeled Consumer-Grade Monitor)_. Indicative monitors are continuous devices—ranging from commercial fenceline pods to community air monitoring units—that actively measure ambient air without formal regulatory designation (`1`) or research-grade analytical rigor (`2`). Rather than judging data quality by hardware label alone, AQDx evaluates fitness for purpose through explicit `validity_code`, `calibration_code`, and `review_level_code` fields.
 
 ### Regulatory Data
 
-Data collected with the specific intent of comparing it against National Ambient Air Quality Standards (NAAQS). This data must meet strict quality assurance requirements, typically using FRM or FEM instruments.
+Air quality data collected with the specific intent of evaluating compliance against National Ambient Air Quality Standards (NAAQS) or operating under a formal regulatory program (such as SLAMS or NATTS). Regulatory data must meet strict quality assurance requirements, typically using EPA-designated FRM or FEM instruments (`instrument_classification = 1`) and documented with an EPA `method_code`.
+
+---
+
+## Codes, Units & Reference Frames
+
+### Parameter Code
+
+A 5-digit numeric string (`parameter_code`) from the EPA AQS library—or CDPHE's supplemental table—that uniquely identifies the pollutant or meteorological variable being measured (e.g., `44201` for Ozone, `88101` for PM2.5 at Local Conditions). Because leading zeros are significant, `parameter_code` must always be stored as a String, not an Integer.
+
+### Method Code
+
+A 3-digit numeric string (`method_code`) from the EPA AQS library identifying a specific EPA-designated FRM, FEM, or official compendium method (e.g., `170` for a Met One BAM-1020 configuration). For indicative monitors or other devices without a formal EPA method designation, `method_code` is left blank (`null`) and the instrument's physical measurement chain is captured via `measurement_technology_code`.
+
+### Local Conditions (LC) vs. Standard Temperature and Pressure (STP)
+
+Air pollutant mass concentrations (such as µg/m³) depend on air density and therefore vary with temperature and barometric pressure:
+
+- **Local Conditions (LC):** Concentration reported at the actual ambient temperature and pressure at the monitoring site (for example, `unit_code` `105` for µg/m³ at Local Conditions).
+- **Standard Temperature and Pressure (STP):** Concentration normalized to standard reference conditions (typically 25 °C and 1 atm in EPA AQS, such as `unit_code` `001`).
+
+Always record the exact reporting basis using the appropriate `unit_code` from the [Unit Codes](../code-lookup-tables/unit-codes.md) table.
 
 ### ISO 8601
 
-The international standard for date and time formatting. AQDx uses the extended format with time zone offsets: `YYYY-MM-DDThh:mm:ssTZD` (e.g., `2024-01-01T14:30:00-07:00`).
+The international standard for representing dates and times. AQDx enforces a strict profile of the extended format with an explicit numeric UTC offset: `YYYY-MM-DDThh:mm:ssTZD` (with optional fractional seconds up to milliseconds, e.g., `2024-05-23T14:30:00-07:00`). Timestamps always mark the **beginning** of the sampling or averaging period, and the `"Z"` shorthand for UTC is disallowed in favor of `+00:00`.
+
+### WGS84 (`EPSG:4326`)
+
+The **World Geodetic System 1984** geodetic reference frame and geographic coordinate reference system (`EPSG:4326`) used by GPS. AQDx requires `latitude` and `longitude` in WGS84 decimal degrees. For vertical coordinates (`elevation`), AQDx expects orthometric height in meters above **Mean Sea Level (MSL)** rather than raw GPS Height Above Ellipsoid (`HAE`), which differs from MSL by roughly 15–20 meters in Colorado.
