@@ -21,7 +21,6 @@
 *[CV]: Coefficient of Variation — the ratio of the standard deviation to the mean, used to express measurement precision
 *[DDL]: Data Definition Language — SQL statements (such as CREATE TABLE and CHECK constraints) that define database table structure and integrity rules
 *[DL]: Detection Limit — the lowest concentration of an analyte that a measurement method can reliably distinguish from zero
-*[DOI]: Digital Object Identifier — a persistent identifier for published datasets and academic or government records
 *[EPA]: U.S. Environmental Protection Agency
 *[EPSG:4326]: European Petroleum Survey Group code for the WGS84 geographic coordinate reference system using latitude and longitude in decimal degrees
 *[FEM]: Federal Equivalent Method — an EPA-designated monitoring method equivalent to a Federal Reference Method for regulatory compliance
@@ -70,7 +69,6 @@
 *[STN]: Speciation Trends Network — a core subset of the Chemical Speciation Network tracking long-term PM2.5 speciation trends
 *[STP]: Standard Temperature and Pressure — reference conditions (typically 25 C and 1 atm in EPA AQS) used to normalize gas and particulate concentrations
 *[TZD]: Time Zone Designator — the numeric UTC offset suffix (+hh:mm or -hh:mm) required at the end of AQDx timestamps
-*[URI]: Uniform Resource Identifier — a standardized string identifying a web or data resource
 *[URL]: Uniform Resource Locator — a web address pointing to a specific online resource
 *[UTC]: Coordinated Universal Time — the primary global time standard from which AQDx time zone offsets are measured
 *[UTF-8]: 8-bit Unicode Transformation Format — the required character encoding for AQDx CSV and text files
