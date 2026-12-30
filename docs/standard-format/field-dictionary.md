@@ -7,8 +7,8 @@ description: The official AQDx Field Dictionary. Find exact definitions, data ty
 This page defines the standard vocabulary for the AQDx standard. Regardless of whether you are using AQDx Tabular Data (CSV, Excel, Parquet) or AQDx Streaming Data (JSON / NDJSON), these 20 field names and data types serve as the single source of truth.
 
 <!-- prettier-ignore-start -->
-!!! tip "Validate Your Files & Download Machine Schemas"
-    Check your AQDx Data files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }**, or visit **[Validation & SQL Schema](validation.md)** for the high-performance Polars CLI and starter SQL DDL.
+!!! tip "Validate Your Files & Starter SQL DDL"
+    Check your AQDx Data files in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }**, or visit **[Validation Tools](validation.md)** for the high-performance Polars CLI and starter SQL DDL.
 <!-- prettier-ignore-end -->
 
 ## 1. Time & Measurement

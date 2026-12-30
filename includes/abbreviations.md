@@ -6,7 +6,6 @@
 *[ATM]: Standard Atmosphere — a reference unit of atmospheric pressure equal to 101.325 kPa
 *[ATMD]: Air Toxics Monitoring Database — CDPHE's database for storing and managing air toxics monitoring data
 *[ATOPs]: Air Toxics and Ozone Precursors Program — the CDPHE program that develops and maintains the AQDx standard
-*[Avro]: Apache Avro — a row-oriented binary data serialization format with schema support and native fixed-point decimal logical types
 *[BAM]: Beta Attenuation Monitor — a continuous particulate matter monitor that measures mass concentration via beta-ray attenuation
 *[BTUH]: Higher Heating Value in British Thermal Units — gross thermal energy content including latent heat of water vaporization
 *[BTUL]: Lower Heating Value in British Thermal Units — net thermal energy content excluding latent heat of water vaporization

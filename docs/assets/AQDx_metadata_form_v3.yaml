@@ -13,8 +13,8 @@
 # DATASET HEADER
 # ==============================================================================
 dataset_id: ""               # REQUIRED | Primary Key | Format: string | Matches tabular data
-aqdx_metadata_version: "3.0" # REQUIRED | Version of this YAML schema
-aqdx_data_version: "3.1"     # REQUIRED | Version of the attached tabular data
+aqdx_metadata_version: "3.0" # REQUIRED | Format: string | Desc: Version of the AQDx Monitoring Metadata specification
+aqdx_data_version: "3.1"     # REQUIRED | Format: string | Desc: Version of the accompanying AQDx Data specification
 
 # ==============================================================================
 # SECTION 1: OVERVIEW & DATA STEWARD

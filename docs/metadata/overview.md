@@ -20,7 +20,7 @@ _(Note: Once finalized, submitters will be able to enter Monitoring Metadata usi
 
 The YAML structure relies on unique text identifiers to link records cleanly across sections and back to your **AQDx Data** files:
 
-- **Dataset Header, Data Steward & Dataset-Level Quality:** Project-wide identifiers (`dataset_id`, schema versions), steward contact details, and dataset-wide QA/QC practices.
+- **Dataset Header, Data Steward & Dataset-Level Quality:** Project-wide identifiers (`dataset_id`, AQDx specification versions), steward contact details, and dataset-wide QA/QC practices.
 - **Sites (`sites`):** Each physical monitoring location (or mobile/wearable study area) is defined once and identified by a unique `site_name`.
 - **Instruments (`instruments`):** Each physical hardware unit is defined once and identified by its `device_id`, linked to a location via a `site_name` that exactly matches an entry in `sites`.
 - **Parameters (`instruments[].parameters`):** Nested beneath each instrument entry is a list of the specific pollutants or meteorological variables (`parameter_code`) measured by that device. This allows you to document distinct measurement technologies, detection limits, and calibration/correction procedures for different parameters measured by the _same_ physical hardware package. _(In the four-tab Intake Workbook, these nested entries live on the `Parameters` tab and link back to the `Instruments` tab via `device_id`.)_
@@ -41,7 +41,7 @@ These root-level fields define the submission package and link the AQDx Metadata
 | Field                     | Type   | Description                                                                                              |
 | :------------------------ | :----- | :------------------------------------------------------------------------------------------------------- |
 | **dataset_id**            | String | **Required.** Unique identifier for the dataset. Must exactly match `dataset_id` in your AQDx Data file. |
-| **aqdx_metadata_version** | String | **Required.** Version of the AQDx Metadata File schema used (e.g., `"3.0"`).                             |
+| **aqdx_metadata_version** | String | **Required.** Version of the AQDx Monitoring Metadata specification used (e.g., `"3.0"`).                |
 | **aqdx_data_version**     | String | **Required.** Version of the accompanying AQDx Data specification (e.g., `"3.1"`).                       |
 
 ## 2. Overview & Data Steward (`data_steward`)

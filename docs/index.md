@@ -63,7 +63,7 @@ By adhering to this specification, data become **harmonized and machine-actionab
 
 - **New to AQDx?** Follow the **[Quick Start Guide](quick-start.md)** or browse the **[Field Dictionary](standard-format/field-dictionary.md)**.
 - **Check your files:** Validate AQDx Data in your browser with the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/)**.
-- **Building a pipeline?** See **[Validation & SQL Schema](standard-format/validation.md)** for the high-performance Polars CLI validator and starter SQL DDL.
+- **Building a pipeline?** See **[Validation Tools](standard-format/validation.md)** for the high-performance Polars CLI validator and starter SQL DDL.
 
 ---
 
