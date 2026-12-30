@@ -70,8 +70,8 @@ The actual data value of the specified parameter.
     - **`0.0`**: A valid measurement indicating zero concentration.
     - **Blank / Null**: The absence of a measurement (e.g., power failure, maintenance, instrument error).
   - **Validation Rules:**
-    - If `parameter_value` is blank, `validity_code` must be **9** (Invalid/Missing) for processed data or **0** (Not Validated) for raw data.
-    - If `parameter_value` is blank, it is recommended to provide a code in `qualifier_codes` (e.g., `AM` for Miscellaneous Void) to explain the missing data.
+    - If `parameter_value` is blank, `validity_code` must be **9** (Invalid/Missing) for processed data or **0** (Not Validated) for raw data—**except** for valid non-detects, where `parameter_value` may be blank with `validity_code = 1` (Valid) when paired with `ND` (or another approved non-detect/blank-value flag) in `qualifier_codes`.
+    - If `parameter_value` is blank for an invalid or missing measurement (`validity_code = 9`), it is recommended to provide a code in `qualifier_codes` (e.g., `AM` for Miscellaneous Void) to explain the missing data.
 
 ### unit_code
 
