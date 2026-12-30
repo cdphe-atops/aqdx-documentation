@@ -56,6 +56,9 @@ These supplemental codes are maintained by the CDPHE Air Toxics and Ozone Precur
 | **317**   | lbs/day                                          | May be relevant to continuous emissions monitoring data     |
 | **318**   | kg/hr                                            | May be relevant to monitoring providing emissions estimates |
 
+<!--
+## Draft Section
+
 ## Method Codes
 
 | Example Parameters                       | Method Code | Recording Mode | Collection Description   | Analysis Description     | Round Truncate Indicator | Additional Notes                       |
@@ -64,3 +67,4 @@ These supplemental codes are maintained by the CDPHE Air Toxics and Ozone Precur
 | Carbon dioxide                           |             | Continuous     | Indicative Monitor       | Nondispersive Infrared   | R                        | May be relevant to indicative monitors |
 | Volatile organic compounds               |             | Continuous     | Indicative Monitor       | Photoionization detector | R                        | May be relevant to indicative monitors |
 | Xylene(s), benzene                       |             | Continuous     | Semi-Continuous Analyzer | GC/PID                   | R                        | May be relevant to indicative monitors |
+-->
