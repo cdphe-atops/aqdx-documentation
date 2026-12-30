@@ -24,7 +24,7 @@ data_steward:
   contact_name: ""           # REQUIRED | Format: string (max 64)
   contact_email: ""          # REQUIRED | Format: string (max 64)
   contact_phone: null        # OPTIONAL | Format: string
-  organization_type: null    # REQUIRED | Format: integer (1-Gov, 2-NGO, 3-Community)
+  organization_type: null    # REQUIRED | Format: integer (1-Gov, 2-NGO, 3-Community, ...)
   organization_name_full: "" # REQUIRED | Format: string (max 128)
   address: null              # OPTIONAL | Format: string (max 128)
   last_update_date: ""       # REQUIRED | Format: YYYYMMDD
@@ -49,18 +49,18 @@ dataset_quality:
 # SECTION 3: SITES
 # ==============================================================================
 sites:
-  - site_name: ""            # REQUIRED | Primary Key | Format: string | Matches tabular
+  - site_name: ""            # REQUIRED | Primary Key | Format: string
     latitude: null           # REQUIRED | Format: decimal
     longitude: null          # REQUIRED | Format: decimal
     original_gis_datum: "WGS84" # REQUIRED | Format: string (max 10)
     address: null            # OPTIONAL | Format: string (max 128)
-    state_code: null         # REQUIRED | Format: integer
-    county_code: null        # REQUIRED | Format: integer
+    state_code: null         # REQUIRED | Format: string
+    county_code: null        # REQUIRED | Format: string
     site_owner: ""           # REQUIRED | Format: string (max 128)
     site_photos_url: null    # OPTIONAL | Format: string (max 200)
     surroundings_type: null  # REQUIRED | Format: integer (1-Urban, 2-Rural, etc.)
     nearby_sources: null     # OPTIONAL | Format: string (max 200)
-    reg_aqs_id: null           # REQUIRED for reg | Format: integer (9-digit)
+    reg_aqs_id: null           # REQUIRED for reg | Format: string (9-digit)
     reg_monitoring_scale: null # REQUIRED for reg | Format: integer
     reg_site_type: null        # REQUIRED for reg | Format: integer
     reg_groundcover: null      # REQUIRED for reg | Format: integer
@@ -69,12 +69,12 @@ sites:
 # SECTION 4: INSTRUMENTS & PARAMETERS
 # ==============================================================================
 instruments:
-  - device_id: ""            # REQUIRED | Primary Key | Matches tabular data
+  - device_id: ""            # REQUIRED | Format: string (max 64) | Primary Key | Matches tabular data
     site_name: ""            # REQUIRED | Foreign Key | Must match a site_name above
     manufacturer_name: ""    # REQUIRED | Format: string (max 64)
     device_model: ""         # REQUIRED | Format: string (max 64)
     firmware_version: null   # OPTIONAL | Format: string (max 32)
-    instrument_classification: null # REQUIRED | Format: integer (1-FRM/FEM, 2-Research, 3-Consumer)
+    instrument_classification: null # REQUIRED | Format: integer (1-FRM/FEM, 2-Research, 3-Indicative)
     monitor_start_date: ""   # REQUIRED | Format: YYYYMMDD
     probe_height_m: null     # REQUIRED | Format: decimal (meters)
     monitoring_approach: null # REQUIRED | Format: integer (1-Stationary Cont, etc.)
@@ -86,14 +86,14 @@ instruments:
     dist_roof_obstructions_m: null # OPTIONAL | Format: decimal
     reg_network_affiliation: null # OPTIONAL | Format: string (max 64)
     reg_collecting_agency: null # OPTIONAL | Format: string (max 64)
-    reg_agency_code: null       # OPTIONAL | Format: integer
+    reg_agency_code: null       # OPTIONAL | Format: string
 
     # --------------------------------------------------------------------------
     # PARAMETERS MEASURED BY THIS DEVICE
     # --------------------------------------------------------------------------
     parameters:
       - parameter_code: ""     # REQUIRED | Format: string | Matches tabular data
-        measurement_technology_code: "" # REQUIRED | Format: string (XX-XX-XX)
+        measurement_technology_code: "" # REQUIRED | Format: string (XX[xx]-XX[xx]-XX[xx])
         method_code: null        # OPTIONAL | Format: string | Matches tabular data
         sampling_frequency_sec: null # REQUIRED | Format: decimal (seconds)
         residence_time_sec: null # OPTIONAL | Format: decimal (seconds)

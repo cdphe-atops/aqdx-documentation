@@ -99,12 +99,12 @@ _(Note: When you set `monitoring_approach` for an instrument to `4` (Mobile) or 
 | **latitude** / **longitude**     | Decimal | **Required.** Coordinates in decimal degrees (WGS84).                                                                                                                       |
 | **original_gis_datum**           | String  | **Required.** Original source geodetic datum of the coordinates prior to any WGS84 conversion (e.g., `"NAD83"`, or `"WGS84"` if collected natively in WGS84). Max 10 chars. |
 | **address**                      | String  | _Optional._ Physical address of the site. Max 128 chars.                                                                                                                    |
-| **state_code** / **county_code** | Integer | **Required.** EPA AQS state and county codes.                                                                                                                               |
+| **state_code** / **county_code** | String  | **Required.** EPA AQS state and county codes.                                                                                                                               |
 | **site_owner**                   | String  | **Required.** Person or organization owning the site. Max 128 chars.                                                                                                        |
 | **site_photos_url**              | String  | _Optional._ Link to site imagery. Max 200 chars.                                                                                                                            |
 | **surroundings_type**            | Integer | **Required.** `1`-Urban, `2`-Rural, `3`-Suburban, `4`-Industrial, `5`-Residential, `6`-Ag, `7`-Natural, `8`-Rec, `9`-Water, `10`-Mixed, `11`-Other.                         |
 | **nearby_sources**               | String  | _Optional._ Free text description of nearby pollution sources. Max 200 chars.                                                                                               |
-| **reg_aqs_id**                   | Integer | **Required if regulatory.** 9-digit AQS monitoring location code.                                                                                                           |
+| **reg_aqs_id**                   | String  | **Required if regulatory.** 9-digit AQS monitoring location code.                                                                                                           |
 | **reg_monitoring_scale**         | Integer | **Required if regulatory.** `1`-Micro, `2`-Middle, `3`-Neighborhood, `4`-Urban, `5`-Regional, `6`-National, `7`-Global.                                                     |
 | **reg_site_type**                | Integer | **Required if regulatory.** Objective category code.                                                                                                                        |
 | **reg_groundcover**              | Integer | **Required if regulatory.** Dominant groundcover code.                                                                                                                      |
@@ -136,7 +136,7 @@ These fields describe the physical hardware unit and its deployment at a site.
 | **dist_roof_obstructions_m**  | Decimal | _Optional._ Distance from obstructions on a roof (meters).                                                                                                                                                |
 | **reg_network_affiliation**   | String  | _Optional (Regulatory)._ Network affiliation (e.g., SLAMS, NATTS, NCore). Max 64 chars.                                                                                                                   |
 | **reg_collecting_agency**     | String  | _Optional (Regulatory)._ Collecting agency name. Max 64 chars.                                                                                                                                            |
-| **reg_agency_code**           | Integer | _Optional (Regulatory)._ EPA AQS agency code.                                                                                                                                                             |
+| **reg_agency_code**           | String  | _Optional (Regulatory)._ EPA AQS agency code.                                                                                                                                                             |
 
 ### Parameter-Level Fields (`instruments[].parameters`)
 
