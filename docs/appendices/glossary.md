@@ -47,7 +47,7 @@ In U.S. EPA AQS terminology, a logical measurement stream representing a specifi
 
 ### Indicative Monitor (Non-Regulatory)
 
-The operational tier designated by `instrument_classification = 3` _(formerly labeled Consumer-Grade Monitor)_. Indicative monitors are continuous devices—ranging from commercial fenceline pods to community air monitoring units—that actively measure ambient air without formal regulatory designation (`1`) or research-grade analytical rigor (`2`). Rather than judging data quality by hardware label alone, AQDx evaluates fitness for purpose through explicit `validity_code`, `calibration_code`, and `review_level_code` fields.
+The operational tier designated by `instrument_classification = 3`. Indicative monitors are continuous devices—ranging from commercial fenceline pods to community air monitoring units—that actively measure ambient air without formal regulatory designation (`1`) or research-grade analytical rigor (`2`). Rather than judging data quality by hardware label alone, AQDx evaluates fitness for purpose through explicit `validity_code`, `calibration_code`, and `review_level_code` fields.
 
 ### Regulatory Data
 
