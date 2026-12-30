@@ -1,19 +1,19 @@
 # Supplemental Codes
 
-These supplemental codes are maintained by CDPHE Air Toxics and Ozone Precursors program to supplement available EPA codes as needed.
+These supplemental codes are maintained by the CDPHE Air Toxics and Ozone Precursors (ATOPs) program to supplement available EPA AQS codes as needed.
 
 ## Qualifier Codes
 
-| Qualifier Code | Qualifier Description                                         | Qualifier Type              | Qualifier Type Code | Additional Notes                                              |
-| :------------- | :------------------------------------------------------------ | :-------------------------- | :------------------ | :------------------------------------------------------------ |
-| **UD**         | Raw or uncorrected data, potentially requiring correction     | Quality Assurance Qualifier | QA                  | May be appropriate for use with air sensor data               |
-| **CD**         | Corrected data (e.g., via application of a calibration model) | Quality Assurance Qualifier | QA                  | May be appropriate for use with air sensor data               |
-| **QW**         | Wind speed and/or direction data questionable                 | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data          |
-| **QG**         | GPS data questionable                                         | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data          |
-| **CG**         | Corrected or modified GPS data                                | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data          |
-| **IG**         | GPS data invalid                                              | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data          |
-| **CO**         | Co-located field sample                                       | Quality Assurance Qualifier | QA                  | For physically co-located samples (different from duplicates) |
-| **ZI**         | Zone: indoor. Indoor air sample                               | Quality Assurance Qualifier | QA                  | For measurements taken indoors                                |
+| Qualifier Code | Qualifier Description                                         | Qualifier Type              | Qualifier Type Code | Additional Notes                                                                                                                                                                     |
+| :------------- | :------------------------------------------------------------ | :-------------------------- | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UD**         | Raw or uncorrected data, potentially requiring correction     | Quality Assurance Qualifier | QA                  | May be appropriate for use with indicative monitor data                                                                                                                              |
+| **CD**         | Corrected data (e.g., via application of a calibration model) | Quality Assurance Qualifier | QA                  | May be appropriate for use with indicative monitor data                                                                                                                              |
+| **QW**         | Wind speed and/or direction data questionable                 | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data                                                                                                                                 |
+| **QG**         | GPS data questionable                                         | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data                                                                                                                                 |
+| **CG**         | Corrected or modified GPS data                                | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data                                                                                                                                 |
+| **IG**         | GPS data invalid                                              | Quality Assurance Qualifier | QA                  | May be especially relevant to mobile monitoring data                                                                                                                                 |
+| **CO**         | Co-located field sample                                       | Quality Assurance Qualifier | QA                  | For an independent sampler operating side-by-side at the same location (distinct from a duplicate, which is a split sample or replicate lab analysis from a single collection event) |
+| **ZI**         | Zone: indoor. Indoor air sample                               | Quality Assurance Qualifier | QA                  | For measurements taken indoors                                                                                                                                                       |
 
 ---
 
@@ -58,13 +58,9 @@ These supplemental codes are maintained by CDPHE Air Toxics and Ozone Precursors
 
 ## Method Codes
 
-| Example Parameters                       | Method Code | Recording Mode | Collection Description   | Analysis Description   | Round Truncate Indicator               | Additional Notes                       |
-| :--------------------------------------- | :---------- | :------------- | :----------------------- | :--------------------- | :------------------------------------- | :------------------------------------- |
-| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Sensor                   | Electrochemical        | R                                      | May be relevant to air quality sensors |
-| Carbon dioxide                           |             | Continuous     | Sensor                   | Nondispersive Infrared | R                                      | May be relevant to air quality sensors |
-| Volatile organic compounds               | Continuous  | Sensor         | Photoionization detector | R                      | May be relevant to air quality sensors |
-| Xylene(s), benzene                       |             | Continuous     | Semi-Continuous Analyzer | GC/PID                 | R                                      | May be relevant to air quality sensors |
-| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Sensor                   | Electrochemical        | R                                      | May be relevant to air quality sensors |
-| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Sensor                   | Electrochemical        | R                                      | May be relevant to air quality sensors |
-| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Sensor                   | Electrochemical        | R                                      | May be relevant to air quality sensors |
-| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Sensor                   | Electrochemical        | R                                      | May be relevant to air quality sensors |
+| Example Parameters                       | Method Code | Recording Mode | Collection Description   | Analysis Description     | Round Truncate Indicator | Additional Notes                       |
+| :--------------------------------------- | :---------- | :------------- | :----------------------- | :----------------------- | :----------------------- | :------------------------------------- |
+| Carbon monoxide, Nitrogen dioxide, Ozone |             | Continuous     | Indicative Monitor       | Electrochemical          | R                        | May be relevant to indicative monitors |
+| Carbon dioxide                           |             | Continuous     | Indicative Monitor       | Nondispersive Infrared   | R                        | May be relevant to indicative monitors |
+| Volatile organic compounds               |             | Continuous     | Indicative Monitor       | Photoionization detector | R                        | May be relevant to indicative monitors |
+| Xylene(s), benzene                       |             | Continuous     | Semi-Continuous Analyzer | GC/PID                   | R                        | May be relevant to indicative monitors |

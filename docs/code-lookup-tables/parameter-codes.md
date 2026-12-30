@@ -3,6 +3,11 @@ hide:
   - toc
 ---
 
+<!-- prettier-ignore-start -->
+!!! note "About the `Standard Units` Column"
+    The **Standard Units** column below reflects legacy U.S. EPA AQS reference metadata (including historical AQS unit conventions) and is provided for reference only. Always specify the actual unit of your measurement in your AQDx Data file using `unit_code` from the [Unit Codes](unit-codes.md) table.
+<!-- prettier-ignore-end -->
+
 <table id="csvTable" class="display" style="width:100%"></table>
 
 <script>
@@ -89,4 +94,4 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-# [Copied from US EPA AQS Feb 2026](https://aqs.epa.gov/aqsweb/documents/codetables/methods_all.html)
+# [Copied from US EPA AQS Feb 2026](https://aqs.epa.gov/aqsweb/documents/codetables/parameters.html)
