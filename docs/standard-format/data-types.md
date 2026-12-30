@@ -1,6 +1,6 @@
 # Data Types & Conventions
 
-This page defines the specific data formats used across the AQDx standard. Strict adherence to these types ensures data can be parsed correctly by any system, regardless of whether it is transmitted via CSV, Excel, or JSON.
+This page defines the specific data formats used across the AQDx standard. Strict adherence to these types ensures data can be parsed correctly by any system, regardless of whether it is transmitted via CSV, Excel, Parquet, or JSON.
 
 ## Core Data Types
 
@@ -30,7 +30,7 @@ This page defines the specific data formats used across the AQDx standard. Stric
 
 - Values longer than _n_ characters.
 - Automatically converting digit-only code strings into numbers (e.g., turning `008` into `8`).
-- Using Strings to store true numeric measurements when the Field Dictionary specifies `Decimal (p,s)` (e.g., `value="45.2"` is not allowed when `value` is Decimal).
+- Using Strings to store true numeric measurements when the Field Dictionary specifies `Decimal (p,s)` (e.g., `"parameter_value": "45.2"` is not allowed when `parameter_value` is Decimal).
 
 <br>
 
@@ -75,8 +75,8 @@ Ensure your number isn't too large. The maximum number of digits allowed to the 
   - _Fits:_ `12345.123` (5 digits left).
   - _Too Large:_ `123456.123` (6 digits left).
 
-**2. The "Right Side" Check (Precision)**
-Ensure your number isn't too precise. The `s` value defines the maximum number of digits allowed to the _right_ of the decimal point.
+**2. The "Right Side" Check (Scale / Decimal Resolution)**
+Ensure your number does not exceed the allowed decimal scale. The `s` value defines the maximum number of digits allowed to the _right_ of the decimal point.
 
 - **Rule:** If your instrument reports more decimal places than `s`, you must round the value.
 - **Example:** For `Decimal (12, 5)`, if you have `45.123456`:
@@ -90,7 +90,7 @@ Ensure your number isn't too precise. The `s` value defines the maximum number o
   - _Right Side:_ Round long GPS decimals (e.g., `-105.1234567`) to 5 places (`-105.12346`).
 - **Measurements (`Decimal (12, 5)`):**
   - _Left Side:_ `12 - 5 = 7` digits allowed. This fits values up to `9,999,999`.
-  - _Right Side:_ Round high-precision sensor readings to 5 decimal places.
+  - _Right Side:_ Round high-resolution instrument readings to 5 decimal places.
 
 #### Syntax & Formatting Rules
 
@@ -103,22 +103,23 @@ Ensure your number isn't too precise. The `s` value defines the maximum number o
 
 ### Date & Time (`sample_datetime`)
 
-All timestamps are stored as Strings but must follow the **ISO 8601** extended format.
+All timestamps are stored as Strings and must follow the **ISO 8601** extended format with an explicit numeric UTC offset.
 
 - **Format:** `YYYY-MM-DDThh:mm:ssTZD`
-- **Time Zone:** You must include a Time Zone Designator (TZD).
-  - **UTC:** Ends in `+00:00`. "Z" Notation is not allowed.
+- **Time Zone:** You must include a numeric Time Zone Designator (TZD):
+  - **UTC:** Ends in `+00:00`. While `"Z"` is valid in base ISO 8601 and RFC 3339, **AQDx disallows `"Z"` as a profile restriction** so all timestamps follow a uniform numeric offset pattern.
   - **Offset:** `+hh:mm` or `-hh:mm` (e.g., `-07:00` for MST).
-    - Note: Unlike AQS, local standard time is not a requirement (daylight time may be used), but you must use the correct TZD
+    - Note: Unlike AQS, local standard time is not a requirement (daylight time may be used), provided you supply the accurate TZD for each timestamp.
 - **Precision:** Seconds are required. Decimals for partial seconds (`ss.sss`) are allowed up to milliseconds but not required.
 - **24-Hour Clock:** Use `14:00`, not `2:00 PM`.
 
 **Examples:**
 
 - ✅ `2024-05-23T14:30:00-07:00` (Local time with offset)
-- ✅ `2024-05-23T14:30:00.343-07:00` (Local time with offset - up to milliseconds are allowed)
-- ❌ `2024-05-23T21:30:00Z` (UTC using "Z" notation is not allowed - use `2024-05-23T21:30:00+00:00` instead)
-- ❌ `2024-05-23 14:30:00` (Missing "T" and Time Zone)
+- ✅ `2024-05-23T14:30:00.343-07:00` (Local time with offset — up to milliseconds are allowed)
+- ✅ `2024-05-23T21:30:00+00:00` (UTC using explicit numeric offset)
+- ❌ `2024-05-23T21:30:00Z` (Disallowed by the AQDx profile — use `+00:00` instead)
+- ❌ `2024-05-23 14:30:00` (Missing `"T"` and Time Zone)
 
 ### Required vs. Optional Fields ("Value Required")
 
@@ -131,32 +132,40 @@ These fields define the core identity of the record (e.g., `sample_datetime`, `d
 
 #### 2. Optional Fields (`Value Required : No`)
 
-These fields provide extra context that may not always be available (e.g., `method_code` for non FRM/FEM, or `elevation`).
+These fields provide extra context that may not always be available (e.g., `method_code` for non-FRM/FEM devices, or `elevation`).
 
 - **Tabular (CSV):** The column header **must still exist**. Do not delete the column. Leave the cell completely empty between the commas.
   - _Correct:_ `44201,,45.2`
   - _Incorrect:_ `44201,NA,45.2` (See "Forbidden Placeholders" below)
 - **JSON:** You may omit the key entirely, or send the key with a `null` value.
-  - _Preferred:_ `{"parameter": "44201", "value": 45.2}` (Key omitted)
+  - _Preferred:_ `{"parameter_code": "44201", "parameter_value": 45.2}` (Key omitted)
   - _Allowed:_ `{"method_code": null}`
+
+#### 3. Conditional Fields (`Value Required : Conditional`)
+
+These fields are required by default, but may be left blank/null only when a specific documented condition is met and flagged in another field.
+
+- Currently, `latitude` and `longitude` are the only conditional fields in AQDx: they are required on every record unless a mobile platform temporarily loses its GPS fix, in which case `qualifier_codes` **must** include `IG` (GPS data invalid).
+- **Tabular (CSV):** The column headers **must always exist**. Leave the cells empty between commas only when the condition applies.
+- **JSON:** Omit the key or pass `null` only when the condition applies.
 
 #### Forbidden Placeholders (Null Values)
 
-Air quality researchers often use specific codes to indicate missing data. **Do not use these in AQDx.** The only valid representation of a missing value is an empty cell (CSV) or `null` (JSON).
+Air quality researchers often use specific codes to indicate missing data. **Do not use these in AQDx.** The only valid representation of a missing value is a completely empty cell in CSV (nothing between commas, e.g., `,,`) or `null` (or an omitted key) in JSON. Whitespace-only strings such as `" "` are invalid.
 
-| Format            | ❌ **Invalid (Do Not Use)**            | ✅ **Valid** |
-| :---------------- | :------------------------------------- | :----------- |
-| **Text**          | `"NA"`, `"N/A"`, `"null"`, `"Missing"` | ` ` (Empty)  |
-| **Numeric**       | `-999`, `-9999`, `NaN`                 | ` ` (Empty)  |
-| **Empty Strings** | `""`, `" "`                            | ` ` (Empty)  |
+| Format                 | ❌ **Invalid (Do Not Use)**            | ✅ **Valid (CSV)**                              | ✅ **Valid (JSON)**   |
+| :--------------------- | :------------------------------------- | :---------------------------------------------- | :-------------------- |
+| **Text**               | `"NA"`, `"N/A"`, `"null"`, `"Missing"` | Empty cell (nothing between commas, e.g., `,,`) | `null` or omitted key |
+| **Numeric**            | `-999`, `-9999`, `NaN`                 | Empty cell (nothing between commas, e.g., `,,`) | `null` or omitted key |
+| **Empty / Whitespace** | `""`, `" "`                            | Empty cell (nothing between commas, e.g., `,,`) | `null` or omitted key |
 
 ### Quotation Marks
 
 Strict adherence to quotation rules ensures compatibility across parsers.
 
 - **Double Quotes (`"`)**
-  - **JSON:** **Required.** All keys and string values _must_ be wrapped in standard double quotes (e.g., `{"parameter": "44201"}`).
-    - Note that numeric values do not need quotes `{"parameter_value": 0.00232}`
+  - **JSON:** **Required.** All keys and string values _must_ be wrapped in standard double quotes (e.g., `{"parameter_code": "44201"}`).
+    - Note that numeric values do not need quotes: `{"parameter_value": 0.00232}`
   - **CSV:** **Allowed.** Use standard double quotes to enclose fields if necessary.
 - **Single Quotes (`'`)**
   - **Not Allowed.** Do not use single quotes to wrap strings or keys in either format.
