@@ -13,7 +13,7 @@ The full technical specification and user guides are hosted on GitHub Pages:<br>
 ### Quick Links
 
 - **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/)** – Browser-based pre-submission checks for AQDx Data files.
-- **[Validation, Regex & Schemas](https://cdphe-atops.github.io/aqdx-documentation/standard-format/validation/)** – Polars CLI validator and starter SQL DDL.
+- **[Validation & SQL Schema](https://cdphe-atops.github.io/aqdx-documentation/standard-format/validation/)** – Polars CLI validator and starter SQL DDL.
 - **[Field Dictionary](https://cdphe-atops.github.io/aqdx-documentation/standard-format/field-dictionary/)** – Definitions for all 20 AQDx Data fields (`parameter_code`, `device_id`, `validity_code`, and more).
 - **[Core Data Types](https://cdphe-atops.github.io/aqdx-documentation/standard-format/data-types/)** – String, Integer, Decimal, and ISO 8601 conventions.
 - **[Tabular Format (CSV, Excel, Parquet)](https://cdphe-atops.github.io/aqdx-documentation/standard-format/tabular-format/)** – Structure for batch and archival AQDx Tabular Data.

@@ -1,10 +1,10 @@
 ---
-description: Validate AQDx v3 datasets using the interactive Streamlit web validator, high-performance Polars Python CLI, field-by-field regular expressions, and downloadable SQL DDL, JSON Schema, and Apache Avro definitions.
+description: Validate AQDx v3 datasets using the interactive Streamlit web validator, high-performance Polars Python CLI, and a starter SQL DDL schema.
 ---
 
-# Validation, Regex & Machine Schemas
+# Validation & SQL Schema
 
-Before sharing or ingesting AQDx data, validate your files against the v3 specification. AQDx provides browser-based validation for quick pre-submission checks, a Polars-backed CLI for large-scale pipelines, a field-by-field regular expression reference, and downloadable machine-readable schemas for database and streaming infrastructure.
+Before sharing or ingesting AQDx Data, validate your files against the v3 specification. AQDx provides browser-based validation for quick pre-submission checks, a Polars-backed CLI for large-scale pipelines, and a starter SQL DDL schema for relational databases.
 
 ---
 
@@ -31,7 +31,7 @@ For automated data pipelines, archival QA, or large batch files (`.csv`, `.csv.g
 ### Installation
 
 ```bash
-git clone https://github.com/cdphe-atops/aqdx-v3-validator.git)
+git clone https://github.com/cdphe-atops/aqdx-v3-validator.git
 cd aqdx-v3-validator
 pip install -e .
 ```
@@ -60,9 +60,9 @@ python -m validate_aqdx_performance path/to/data.parquet \
 
 ---
 
-## 3. Starter SQL schema (Redshift, PostgreSQL, DuckDB)
+## 3. Starter SQL Schema (Redshift, PostgreSQL, DuckDB)
 
-types-only starter schema for data pre-validated with aqdx-v3-validator
+Types-only starter schema for datasets pre-validated with `aqdx-v3-validator`.
 
 ```sql title="aqdx_v3.sql"
 CREATE TABLE IF NOT EXISTS aqdx_v3 (

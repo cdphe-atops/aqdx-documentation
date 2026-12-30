@@ -10,7 +10,7 @@ nav:
   - Data Field Definitions:
       - Field Dictionary: standard-format/field-dictionary.md
       - Data Types & Conventions: standard-format/data-types.md
-      - Validation, Regex & Schemas: standard-format/validation.md
+      - Validation & SQL Schema: standard-format/validation.md
   - Data File Formats:
       - Tabular Files (CSV/Excel): standard-format/tabular-format.md
       - JSON & Streaming: standard-format/json-format.md

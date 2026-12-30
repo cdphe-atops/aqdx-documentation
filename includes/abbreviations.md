@@ -33,7 +33,6 @@
 *[IEEE-754]: Technical standard for binary floating-point arithmetic used by most programming languages and Parquet FLOAT64/DOUBLE columns
 *[IMPROVE]: Interagency Monitoring of Protected Visual Environments — a network monitoring visibility in Class I federal areas
 *[ISO 8601]: International standard for date and time representation; AQDx requires extended format with numeric UTC offsets
-*[JSON Schema]: A declarative vocabulary for validating the structure, data types, and constraints of JSON documents
 *[JSON]: JavaScript Object Notation — a lightweight text format for structured data exchange and real-time streaming
 *[LC]: Local Conditions — measurement reporting at ambient local temperature and pressure rather than Standard Temperature and Pressure
 *[MAC]: Media Access Control — a unique hardware identifier assigned to a device's network interface
@@ -71,7 +70,6 @@
 *[SQL]: Structured Query Language — the standard language for defining and querying relational databases
 *[STN]: Speciation Trends Network — a core subset of the Chemical Speciation Network tracking long-term PM2.5 speciation trends
 *[STP]: Standard Temperature and Pressure — reference conditions (typically 25 C and 1 atm in EPA AQS) used to normalize gas and particulate concentrations
-*[System Metadata]: Machine-, database-, and pipeline-oriented attributes used for file retrieval, schema versioning, cataloging, permissions, and record linkage
 *[TZD]: Time Zone Designator — the numeric UTC offset suffix (+hh:mm or -hh:mm) required at the end of AQDx timestamps
 *[URI]: Uniform Resource Identifier — a standardized string identifying a web or data resource
 *[URL]: Uniform Resource Locator — a web address pointing to a specific online resource
