@@ -70,4 +70,4 @@ Values must match the defined [Data Types & Conventions](standard-format/data-ty
 Before submitting or loading your file into a database, verify that every column, data type, lookup code, and cross-field rule passes validation:
 
 - **No-Code Browser Check:** Upload your file to the **[AQDx v3 Web Validator](https://aqdx-v3-validator.streamlit.app/){ target="\_blank" rel="noopener noreferrer" }** for instant row-level diagnostics and guided troubleshooting.
-- **Automated Pipelines & SQL Schema:** For large datasets (`.csv`, `.csv.gz`, `.parquet`), CLI flags, and the starter SQL DDL, see **[Validation Tools](standard-format/validation.md)**.
+- **Automated Pipelines & SQL DDL:** For large datasets (`.csv`, `.csv.gz`, `.parquet`), CLI flags, and the starter SQL DDL, see **[Validation Tools](standard-format/validation.md)**.
