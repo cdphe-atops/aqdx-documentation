@@ -290,8 +290,6 @@ To ensure global uniqueness across the AQDx ecosystem without relying on a centr
   - _Tooling:_ Generate these natively in Python (`import uuid; uuid.uuid4()`) or R (`uuid::UUIDgenerate()`).
   - _Web Generator:_ If generating manually, use a standard generator such as <https://www.uuidgenerator.net/version4>.
   - _Example:_ `123e4567-e89b-12d3-a456-426614174000` **(do not reuse this example UUID)**
-- **Method 3: External DOI / URI.** If the dataset is published to an academic or government repository (e.g., Zenodo, Dataverse), use its assigned permanent identifier (DOI) or record number.
-  - _Example:_ `10.5281/zenodo.1234567`
 
 ---
 
