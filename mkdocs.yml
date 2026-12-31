@@ -57,5 +57,42 @@ markdown_extensions:
 
 plugins:
   - search
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        Air Quality Data Exchange (AQDx) v3.1 is a format-agnostic data standard
+        (20 standardized fields) maintained by CDPHE ATOPs for harmonizing and
+        exchanging air quality and weather data across CSV, Excel, Parquet, and
+        JSON/NDJSON. Companion Monitoring Metadata (YAML) is in development for v3.2.
+
+        Validation (run or inspect to verify generated AQDx data packets):
+        - Validator repo (Polars CLI): https://github.com/cdphe-atops/aqdx-v3-validator
+        - Polars validation script: https://raw.githubusercontent.com/cdphe-atops/aqdx-v3-validator/main/src/validate_aqdx_performance.py
+
+        Machine-readable code lookup tables and templates (prefer these raw assets
+        over the JavaScript-rendered web tables):
+        - Parameter codes (CSV): https://cdphe-atops.github.io/aqdx-documentation/assets/parameters.csv
+        - Unit codes (CSV): https://cdphe-atops.github.io/aqdx-documentation/assets/units.csv
+        - Method codes (CSV): https://cdphe-atops.github.io/aqdx-documentation/assets/methods_all.csv
+        - Qualifier codes (CSV): https://cdphe-atops.github.io/aqdx-documentation/assets/qualifiers.csv
+        - Measurement technology taxonomy (YAML): https://cdphe-atops.github.io/aqdx-documentation/assets/measurement_technology_codes.yaml
+        - Monitoring metadata draft template (YAML): https://cdphe-atops.github.io/aqdx-documentation/assets/AQDx_metadata_form_v3.yaml
+      sections:
+        Overview:
+          - index.md: Architecture, scope, and core components of AQDx v3.1
+          - quick-start.md: Minimum requirements to format and validate an AQDx Data file
+        Core Specification:
+          - standard-format/field-dictionary.md: Definitions, types, and rules for all 20 AQDx fields
+          - standard-format/data-types.md: String, Integer, Decimal(p,s), ISO 8601, and null rules
+          - standard-format/validation.md: Web validator, Polars CLI validator, and starter SQL DDL
+        Data File Formats:
+          - standard-format/tabular-format.md: Structural rules for CSV, Excel (.xlsx), and Parquet
+          - standard-format/json-format.md: Rules and examples for NDJSON streams and JSON arrays
+        Code Tables & Metadata:
+          - code-lookup-tables/supplemental-codes.md: CDPHE supplemental qualifier, parameter, and unit codes
+          - metadata/overview.md: Working draft (v3.2) Monitoring Metadata YAML schema reference
+        Appendices:
+          - appendices/glossary.md: Definitions of AQDx, EPA AQS, and geospatial terms
+          - appendices/changelog.md: Version history and breaking field name changes
 
 site_author: Colorado Department of Public Health and Environment (CDPHE)

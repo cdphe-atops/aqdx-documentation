@@ -29,17 +29,13 @@ AQDx solves the "data silo" problem in air quality monitoring by providing:
 4. **Format-Agnostic Design:** Consistent field rules across bulk tabular files (CSV, Excel, Parquet) and real-time streams (JSON / NDJSON).
 5. **Unified Time Reporting:** Strict ISO 8601 formatting with explicit UTC offsets to eliminate time zone ambiguity.
 
-## 🤝 Contributing
+## For AI Agents & Automated Pipelines
 
-We welcome contributions from the air quality community! Whether you are a data steward, software developer, instrument manufacturer, or researcher, your feedback helps improve the AQDx standard.
+If you are using an AI agent to generate or transform data into AQDx v3.1 format, point it to the deployed documentation site rather than browsing this repository:
 
-### How to Contribute
-
-**Report Issues:**
-
-- Found a typo, ambiguity, or error in the documentation?
-- Have a question about how to map a specific parameter or measurement technology?
-- 👉 **[Open an Issue](https://github.com/cdphe-atops/aqdx-documentation/issues)** to start the discussion.
+- **Spec Index:** [`llms.txt`](https://cdphe-atops.github.io/aqdx-documentation/llms.txt)
+- **Full Specification (single file):** [`llms-full.txt`](https://cdphe-atops.github.io/aqdx-documentation/llms-full.txt)
+- **Polars Schema Validator:** [`cdphe-atops/aqdx-v3-validator`](https://github.com/cdphe-atops/aqdx-v3-validator) ([`validate_aqdx_performance.py`](https://github.com/cdphe-atops/aqdx-v3-validator/blob/main/src/validate_aqdx_performance.py)) — run against generated CSV/Parquet files to verify conformance before delivery.
 
 ---
 

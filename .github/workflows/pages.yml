@@ -31,6 +31,8 @@ jobs:
         run: |
           test -d site
           test -f site/index.html
+          test -f site/llms.txt
+          test -f site/llms-full.txt
 
       - uses: actions/upload-pages-artifact@v5
         with:
